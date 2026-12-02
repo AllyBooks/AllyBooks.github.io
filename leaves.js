@@ -2,6 +2,17 @@ const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let animacji_status = 0;
 let leafTimeout = null;
 
+const snowImages = [
+  'snow1.png',
+  'snow2.png',
+  'snow3.png',
+  'snow4.png',
+  'snow5.png',
+  'snow6.png',
+  'snow7.png',
+  'snow8.png'
+];
+
 const leafImages = [
   'leaf1.PNG',
   'leaf2.PNG',
@@ -13,14 +24,20 @@ const leafImages = [
   'leaf8.PNG'
 ];
 
+// Aktywny zestaw cząsteczek: snowImages (śnieg) lub leafImages (liście)
+const activeImages = snowImages;
+
 function spawnLeaf() {
   const container = document.getElementById('leaf-container');
   const leaf = document.createElement('img');
   leaf.classList.add('leaf');
   leaf.style.zIndex = '0';
 
-  const randomImage = leafImages[Math.floor(Math.random() * leafImages.length)];
+  const randomImage = activeImages[Math.floor(Math.random() * activeImages.length)];
   leaf.src = `img/${randomImage}`;
+
+  const size = 20 + Math.random() * 18;
+  leaf.style.width = `${size}px`;
 
   leaf.style.left = `${Math.random() * 90}vw`;
   leaf.style.top = `-100px`;
@@ -60,7 +77,9 @@ function spawnLeaf() {
 function spawnWindLeaf() {
   const leaf = document.createElement('img');
   leaf.classList.add('leaf');
-  leaf.src = `img/${leafImages[Math.floor(Math.random() * leafImages.length)]}`;
+  leaf.src = `img/${activeImages[Math.floor(Math.random() * activeImages.length)]}`;
+  const size = 20 + Math.random() * 18;
+  leaf.style.width = `${size}px`;
   leaf.style.position = 'absolute';
   leaf.style.zIndex = '0';
   leaf.style.top = '0px';
